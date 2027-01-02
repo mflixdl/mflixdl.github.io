@@ -41,15 +41,15 @@
     const access = await ask('/rest/v1/mflix_access?select=status,expires_at', session.access_token, null, signal);
     if (!access.ok) throw Error();
     const row = access.data[0];
-    if (!row) return 'Per questo account non c’è ancora una richiesta di accesso. Apri MFlix e accedi dal Profilo.';
+    if (!row) return 'Per questo account non c’è ancora una richiesta. Puoi farla dalla pagina Add-on di MFlix.';
     if (row.status === 'pending') return 'La tua richiesta è in attesa di approvazione. Potrai inviare il file appena viene approvata.';
-    if (row.status === 'suspended') return 'Accesso sospeso. Rivolgiti a chi ti ha dato l’accesso.';
-    if (row.status === 'rejected') return 'Richiesta rifiutata. Puoi inviarne una nuova dal Profilo di MFlix.';
+    if (row.status === 'suspended') return 'L’uso degli add-on è bloccato. Rivolgiti a chi ti ha dato l’accesso.';
+    if (row.status === 'rejected') return 'Richiesta rifiutata. Puoi farne una nuova dalla pagina Add-on di MFlix.';
     if (row.status !== 'active') return 'Accesso non attivo.';
     // L'ora è quella del server, scritta nel permesso appena ricevuto. Senza scadenza l'accesso è illimitato.
     const part = session.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
     const now = JSON.parse(atob(part)).iat * 1000;
-    if (row.expires_at && !(Date.parse(row.expires_at) > now)) return 'Il tuo accesso è scaduto. Puoi chiedere il rinnovo dal Profilo di MFlix.';
+    if (row.expires_at && !(Date.parse(row.expires_at) > now)) return 'Il tuo accesso è scaduto. Puoi fare una nuova richiesta dalla pagina Add-on di MFlix.';
     return '';
   }
 
