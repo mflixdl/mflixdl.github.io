@@ -76,10 +76,11 @@ h1{font-size:32px;line-height:40px}
 <label for="email">Email</label>
 <input id="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
 <label for="password">Password</label>
-<input id="password" type="password" autocomplete="current-password" required>
+<input id="password" type="password" autocomplete="current-password" aria-describedby="aiutoPassword" required>
+<p class="piccolo" id="aiutoPassword">Password dimenticata? Apri l’app, vai in Profilo e premi <b>Password dimenticata?</b></p>
 <button id="entra">Accedi</button>
 <p class="stato" id="statoAccesso" role="status"></p>
-<p class="piccolo">Sono le stesse credenziali dell’app. Se non hai un account o hai dimenticato la password, apri MFlix e vai in Profilo.</p>
+<p class="piccolo">Sono le stesse credenziali dell’app. Se non hai un account, apri MFlix e iscriviti dal Profilo.</p>
 </form>
 <form id="invio" hidden>
 <h2 id="titoloInvio" tabindex="-1">Invia il file</h2>
