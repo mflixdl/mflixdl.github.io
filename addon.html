@@ -42,6 +42,7 @@ button:disabled{opacity:.6;cursor:default}
 .riquadro .stato{font-weight:700;color:#17171A}
 .stato:empty{display:none}
 .riquadro .piccolo{font-size:15px;line-height:22px;color:#5B5C64}
+.riquadro .avviso{margin-top:18px;padding:12px 14px;border-radius:6px;background:#FFF4D6;color:#17171A;font-size:15px;line-height:22px}
 .fine{margin:40px 0 0;padding-top:20px;border-top:1px solid #DEDFE3;font-size:15px;line-height:22px;color:#5B5C64}
 @media (max-width:960px){
 main{padding:20px 20px 40px}
@@ -63,7 +64,7 @@ h1{font-size:32px;line-height:40px}
 <ol>
 <li><strong>Prepara il file</strong>Serve la tua configurazione in un file JSON o ZIP, sul dispositivo da cui la invii.</li>
 <li><strong>Apri l’importazione su MFlix</strong>Vai in <b>Impostazioni → Add-on → Importa da PC o smartphone</b> e lascia aperta la schermata. Resta attiva 5 minuti.</li>
-<li><strong>Collegati alla stessa rete</strong>PC o smartphone e MFlix devono usare la stessa rete di casa. Sul telefono attiva il Wi-Fi: con il 4G o il 5G non funziona.</li>
+<li><strong>Collegati alla stessa rete</strong>PC o smartphone e MFlix devono usare la stessa rete di casa. Sul telefono attiva il Wi-Fi: con il 4G o il 5G non funziona. <b>Se usi una VPN</b>, spegnila durante l’invio oppure consenti la rete locale nelle sue impostazioni.</li>
 <li><strong>Inquadra il QR</strong>Su MFlix premi <b>QR del sito</b> e inquadralo con il telefono. Dal PC apri questa pagina e scrivi il codice di 8 cifre.</li>
 <li><strong>Accedi e invia</strong>Usa email e password di MFlix, scegli il file e invialo. Se il browser chiede di accedere alla rete locale, consenti.</li>
 </ol>
@@ -90,6 +91,7 @@ h1{font-size:32px;line-height:40px}
 <label for="file">Configurazione JSON o ZIP</label>
 <input id="file" type="file" accept=".json,.zip">
 <p class="piccolo">Lo ZIP deve contenere solo config.json e avere come password la tua email in minuscolo.</p>
+<p class="avviso"><strong>Usi una VPN?</strong> Può bloccare l’invio. Spegnila finché non hai finito, oppure consenti la rete locale nelle sue impostazioni.</p>
 <button id="invia">Invia a MFlix</button>
 <p class="stato" id="statoInvio" role="status"></p>
 <p class="piccolo">Il file va direttamente a MFlix sulla rete di casa, senza cifratura: usa solo file e reti fidati.</p>

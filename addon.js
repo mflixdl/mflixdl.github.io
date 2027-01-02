@@ -115,7 +115,7 @@
       else if (answer.status === 422) status.textContent = 'File non valido. Controlla il JSON, oppure la password dello ZIP e il file config.json.';
       else throw Error();
     } catch {
-      status.textContent = 'Invio non confermato. Controlla MFlix e la rete. Se il browser blocca il collegamento, usa il QR locale o apri l’indirizzo mostrato da MFlix.';
+      status.textContent = 'Invio non confermato. Controlla che MFlix sia sulla stessa rete e, se usi una VPN, spegnila e riprova. Se il browser blocca il collegamento, usa il QR locale o apri l’indirizzo mostrato da MFlix.';
     } finally {
       clearTimeout(timeout);
       send.disabled = false;
