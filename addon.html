@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://lvnlbxggezcuedetxvby.supabase.co http:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Invia la configurazione a MFlix</title>
+<meta name="description" content="Come inviare a MFlix la configurazione degli add-on da PC o smartphone.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://mflixdl.github.io/addon.html">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Roboto;font-weight:400;font-display:swap;src:url(assets/roboto-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Roboto;font-weight:700;font-display:swap;src:url(assets/roboto-latin-700-normal.woff2) format("woff2")}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:#17171A;font-family:Roboto,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1280px;margin:0 auto;padding:40px 64px 48px}
+a{color:#AE1932}
+a:focus-visible,button:focus-visible{outline:3px solid #17171A;outline-offset:3px}
+.indietro{display:inline-block;padding:10px 0;font-size:16px;line-height:24px}
+h1{margin:12px 0 0;font-size:40px;line-height:48px}
+.intro{margin:12px 0 0;max-width:60ch;font-size:19px;line-height:29px;color:#4A4B52}
+.colonne{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:64px;align-items:start;margin-top:36px}
+.passi{grid-column:1;grid-row:1}
+.riquadro{grid-column:2;grid-row:1;padding:28px;border:1px solid #DEDFE3;border-radius:12px}
+h2{margin:0;font-size:24px;line-height:30px}
+ol{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:22px;counter-reset:passo}
+li{position:relative;padding-left:44px;font-size:16px;line-height:24px;color:#4A4B52;counter-increment:passo}
+li::before{content:counter(passo);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:15px;background:#ECECEF;color:#17171A;font-weight:700;line-height:30px;text-align:center}
+li strong{display:block;font-size:18px;line-height:30px;color:#17171A}
+li b{color:#17171A}
+.riquadro p{margin:10px 0 0;font-size:16px;line-height:24px;color:#4A4B52}
+label{display:block;margin:18px 0 7px;font-size:16px;line-height:22px;font-weight:700}
+input{width:100%;min-height:48px;padding:11px 12px;border:1px solid #8A8B94;border-radius:6px;background:#fff;color:#17171A;font:400 16px Roboto,system-ui,sans-serif}
+input:focus-visible{outline:3px solid #17171A;outline-offset:1px}
+#codice{letter-spacing:.25em}
+button{width:100%;min-height:52px;margin-top:22px;border:0;border-radius:6px;background:#BE1F39;color:#fff;font:700 17px Roboto,system-ui,sans-serif;cursor:pointer}
+button:hover{background:#A71930}
+button:disabled{opacity:.6;cursor:default}
+.riquadro .stato{font-weight:700;color:#17171A}
+.stato:empty{display:none}
+.riquadro .piccolo{font-size:15px;line-height:22px;color:#5B5C64}
+.fine{margin:40px 0 0;padding-top:20px;border-top:1px solid #DEDFE3;font-size:15px;line-height:22px;color:#5B5C64}
+@media (max-width:960px){
+main{padding:20px 20px 40px}
+h1{font-size:32px;line-height:40px}
+.intro{font-size:18px;line-height:27px}
+.colonne{display:flex;flex-direction:column;align-items:stretch;gap:36px;margin-top:24px}
+.riquadro{order:-1;max-width:552px;padding:22px 20px}
+}
+</style>
+</head>
+<body>
+<main>
+<a class="indietro" href="./">← Torna alla pagina di MFlix</a>
+<h1>Invia la configurazione a MFlix</h1>
+<p class="intro">Da PC o smartphone puoi mandare a MFlix il file con la configurazione dei tuoi add-on, senza scriverla con il telecomando.</p>
+<div class="colonne">
+<section class="passi" aria-labelledby="titolo-passi">
+<h2 id="titolo-passi">Come si fa</h2>
+<ol>
+<li><strong>Prepara il file</strong>Serve la tua configurazione in un file JSON o ZIP, sul dispositivo da cui la invii.</li>
+<li><strong>Apri l’importazione su MFlix</strong>Vai in <b>Impostazioni → Add-on → Importa da PC o smartphone</b> e lascia aperta la schermata. Resta attiva 5 minuti.</li>
+<li><strong>Collegati alla stessa rete</strong>PC o smartphone e MFlix devono usare la stessa rete di casa. Sul telefono attiva il Wi-Fi: con il 4G o il 5G non funziona.</li>
+<li><strong>Inquadra il QR</strong>Su MFlix premi <b>QR del sito</b> e inquadralo con il telefono. Dal PC apri questa pagina e scrivi il codice di 8 cifre.</li>
+<li><strong>Accedi e invia</strong>Usa email e password di MFlix, scegli il file e invialo. Se il browser chiede di accedere alla rete locale, consenti.</li>
+</ol>
+</section>
+<section class="riquadro" aria-live="polite">
+<noscript><p>Per inviare il file attiva JavaScript nel browser.</p></noscript>
+<form id="accesso">
+<h2>Accedi per inviare</h2>
+<p id="pronto" hidden>QR letto. Accedi e scegli il file.</p>
+<label for="email">Email</label>
+<input id="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" required>
+<button id="entra">Accedi</button>
+<p class="stato" id="statoAccesso" role="status"></p>
+<p class="piccolo">Sono le stesse credenziali dell’app. Se non hai un account o hai dimenticato la password, apri MFlix e vai in Profilo.</p>
+</form>
+<form id="invio" hidden>
+<h2 id="titoloInvio" tabindex="-1">Invia il file</h2>
+<p>Accesso verificato per <strong id="chi"></strong>.</p>
+<label for="codice">Codice di 8 cifre su MFlix</label>
+<input id="codice" type="text" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="00000000">
+<label for="file">Configurazione JSON o ZIP</label>
+<input id="file" type="file" accept=".json,.zip">
+<p class="piccolo">Lo ZIP deve contenere solo config.json e avere come password la tua email in minuscolo.</p>
+<button id="invia">Invia a MFlix</button>
+<p class="stato" id="statoInvio" role="status"></p>
+<p class="piccolo">Il file va direttamente a MFlix sulla rete di casa, senza cifratura: usa solo file e reti fidati.</p>
+</form>
+</section>
+</div>
+<p class="fine">MFlix non include film, canali o add-on di terze parti. <a href="./#condizioni">Condizioni di utilizzo</a></p>
+</main>
+<script src="addon.js"></script>
+</body>
+</html>

@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scarica Mflix</title>
+<script>
+// Il QR dell'app apre la home con #invia=...: si passa alla pagina dell'add-on.
+(() => {
+  const go = () => { if (location.hash.startsWith('#invia=')) location.replace('addon.html' + location.hash); };
+  addEventListener('hashchange', go); go();
+})();
+</script>
 <meta name="description" content="Un lettore semplice per i tuoi film, le tue serie e le tue foto, da disco o dalla rete di casa. Disponibile per Android.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://mflixdl.github.io/">
@@ -50,22 +57,9 @@ h1{font-size:40px;line-height:48px}
 ol{flex-direction:column;gap:20px}
 h2{margin-top:36px}
 }
-#openSend,#sendFile{border:2px solid #be1f39;border-radius:6px;padding:0 18px;font:700 16px Roboto,system-ui,sans-serif;cursor:pointer}
-#openSend{background:white;color:#ae1932;min-height:60px;margin-top:12px;vertical-align:bottom}
-#openSend:hover{background:#fff2f4}
-#sendBox{width:min(94%,460px);max-height:90vh;padding:26px;border:0;border-radius:16px;color:#17171a;box-shadow:0 15px 70px #0003}
-#sendBox::backdrop{background:#11121bb3}
-#sendBox h2{margin:0;padding:0;border:0;font-size:26px}
-#closeSend{float:right;border:0;background:#eeeef2;border-radius:50%;width:34px;height:34px;font-size:24px;cursor:pointer}
-#sendBox p{line-height:1.45;color:#41414b}
-#sendBox label{display:block;font-weight:700;margin:18px 0 7px}
-#sendBox input{width:100%;padding:12px;border:1px solid #aaabb4;border-radius:6px;font-size:16px}
-#tvCode{letter-spacing:.25em}
-#sendBox .hint{font-size:14px}
-#sendFile{background:#be1f39;color:white;width:100%;min-height:48px}
-#sendFile:disabled{opacity:.6}
-#sendBox #tvStatus{font-weight:700;margin-bottom:0}
-@media(max-width:860px){#openSend{width:100%;max-width:552px}}
+.invia{margin-top:12px;min-height:60px;padding:0 18px;border:2px solid #BE1F39;border-radius:6px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;vertical-align:bottom;text-decoration:none;color:#AE1932}
+.invia:hover{background:#FFF2F4}.invia:focus-visible{outline:3px solid #17171A;outline-offset:4px}
+@media (max-width:860px){.invia{width:100%;max-width:552px}}
 </style>
 </head>
 <body>
@@ -75,20 +69,7 @@ h2{margin-top:36px}
 <h1>Mflix</h1>
 <p>Un lettore semplice per i tuoi film, le tue serie e le tue foto, da disco o dalla rete di casa.</p>
 <a class="download" href="https://github.com/mflixdl/mflixdl.github.io/releases/download/v0.1.28-029/MFlixLab_0.1.28_build029.apk" aria-label="Download di MFlix per Android">DOWNLOAD</a>
-<button id="openSend" type="button" aria-haspopup="dialog">INVIA CONFIGURAZIONE</button>
-<dialog id="sendBox" aria-labelledby="sendTitle">
-<button type="button" id="closeSend" aria-label="Chiudi">×</button>
-<h2 id="sendTitle">Invia a MFlix</h2>
-<p><strong>Usa la stessa rete di MFlix.</strong> Sul telefono scegli il Wi-Fi di casa, non il 4G o il 5G.</p>
-<p>Da MFlix 029 apri <strong>Impostazioni → Add-on → Importa da PC o smartphone</strong>. Lascia aperta la schermata e consenti al browser l’accesso alla rete locale.</p>
-<label for="tvCode">Codice di 8 cifre sulla TV</label>
-<input id="tvCode" type="text" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="00000000">
-<label for="tvFile">Configurazione JSON o ZIP</label>
-<input type="file" id="tvFile" accept=".json,.zip">
-<p class="hint">Il file va direttamente a MFlix tramite HTTP locale, senza cifratura. Usa solo file e reti fidati.</p>
-<button type="button" id="sendFile">Invia a MFlix</button>
-<p role="status" id="tvStatus"></p>
-</dialog>
+<a class="invia" href="addon.html">INVIA CONFIGURAZIONE</a>
 <p class="nota"><span id="version">v0.1.28-029 · APK · 52,6 MB</span><br>Per Fire Stick, TV Android, telefono e tablet</p>
 </div>
 <img class="tv" src="assets/anteprima-tv.png" width="1280" height="720" alt="Anteprima di Mflix su un televisore">
@@ -103,7 +84,7 @@ h2{margin-top:36px}
 <details class="condizioni" id="condizioni">
 <summary>Condizioni di utilizzo</summary>
 <p>MFlix è un’interfaccia multimediale indipendente per riprodurre contenuti personali e usare add-on di terze parti.</p>
-<p>MFlix non fornisce, ospita o distribuisce film, serie o canali. L’app include solo un esempio con film a licenza libera della Blender Foundation. Non include né distribuisce add-on di terze parti.</p>
+<p>MFlix non fornisce, ospita o distribuisce film, serie o canali. Non include né distribuisce add-on di terze parti.</p>
 <p>Scegli e configuri tu gli add-on, inclusi quelli non ufficiali. MFlix non controlla né garantisce la disponibilità, la sicurezza o la liceità dei contenuti accessibili tramite add-on esterni.</p>
 <p>Sei responsabile degli add-on che installi e dei contenuti che utilizzi. Usa solo contenuti per cui hai le necessarie autorizzazioni.</p>
 <p>Nei limiti consentiti dalla legge, gli sviluppatori declinano ogni responsabilità per usi impropri dell’applicazione.</p>
@@ -115,6 +96,7 @@ h2{margin-top:36px}
 </details>
 </main>
 <script>
+if (location.hash === '#condizioni') document.getElementById('condizioni').open = true;
 (async () => {
   const repo = 'mflixdl/mflixdl.github.io';
   const base = 'https://github.com/' + repo + '/releases/';
@@ -129,59 +111,6 @@ h2{margin-top:36px}
     link.href = apk.browser_download_url;
     label.textContent = release.tag_name + ' · APK · ' + (apk.size / 1048576).toFixed(1).replace('.', ',') + ' MB';
   } catch { /* Rimane disponibile l’APK verificato. */ }
-})();
-</script>
-<script>
-(()=>{
- const by=id=>document.getElementById(id);
- const box=by('sendBox'), pin=by('tvCode'), file=by('tvFile'), send=by('sendFile'), status=by('tvStatus');
- let host='mflix.local:8080', pending;
- by('openSend').onclick=()=>box.showModal();
- by('closeSend').onclick=()=>box.close();
- box.onclose=()=>{
-   pending?.abort(); pending=null; pin.value=''; file.value=''; status.textContent='';
-   host='mflix.local:8080'; send.disabled=false;
- };
- function scan(){
-   const match=/^#invia=((?:\d{1,3}\.){3}\d{1,3}):(\d{4,5}),(\d{8})$/.exec(location.hash);
-   if(!match)return;
-   history.replaceState(null,'',location.pathname);
-   const ip=match[1].split('.').map(Number),port=Number(match[2]);
-   if(ip.join('.')!==match[1]||ip.some(n=>n>255)||port<1024||port>65535)return;
-   if(!(ip[0]===10||ip[0]===192&&ip[1]===168||ip[0]===172&&ip[1]>=16&&ip[1]<=31))return;
-   if(box.open)return;
-   host=match[1]+':'+port;pin.value=match[3];box.showModal();
- }
- window.addEventListener('hashchange',scan);scan();
- send.onclick=async()=>{
-   const f=file.files[0], code=pin.value;
-   if(!/^\d{8}$/.test(code)){status.textContent='Inserisci le 8 cifre mostrate da MFlix.';pin.focus();return}
-   if(!f||!/\.(json|zip)$/i.test(f.name)){status.textContent='Scegli un file JSON o ZIP.';return}
-   const ext=f.name.split('.').pop().toLowerCase();
-   if(!f.size||f.size>(ext==='zip'?131072:65536)){status.textContent='File vuoto o troppo grande. Massimo 64 KB per JSON e 128 KB per ZIP.';return}
-   const job=new AbortController(), base='http://'+host+'/';
-   pending=job;send.disabled=true;status.textContent='Verifica del codice su MFlix…';
-   const timeout=setTimeout(()=>job.abort(),30000);
-   const post=(path,body)=>fetch(base+path,{method:'POST',headers:{'X-MFlix-Code':code,'Content-Type':'application/octet-stream'},body,signal:job.signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',targetAddressSpace:'local'});
-   let done=false;
-   try{
-     let r=await post('pair',null);
-     if(r.ok){
-       if(await r.text()!=='MFlix-ready'||pending!==job)throw Error();
-       status.textContent='Invio in corso…';r=await post(ext,f);
-       if(r.ok){done=true;status.textContent='File ricevuto. Controlla l’attivazione sulla TV.';return}
-     }
-     if(r.status===403)status.textContent='Codice errato. Controlla la TV.';
-     else if(r.status===429)status.textContent='Troppi tentativi. Riapri l’importazione su MFlix.';
-     else if(r.status===422)status.textContent='Verifica il JSON o la password dello ZIP e il file config.json.';
-     else throw Error();
-   }catch(e){
-     if(pending===job)status.textContent='Invio non confermato. Controlla la TV e la rete. Se il browser blocca il collegamento, usa il QR locale o apri l’indirizzo IP mostrato da MFlix.';
-   }finally{
-     clearTimeout(timeout);
-     if(pending===job){pending=null;send.disabled=done}
-   }
- };
 })();
 </script>
 </body>
